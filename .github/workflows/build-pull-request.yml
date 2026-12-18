@@ -1,12 +1,9 @@
 name: Build on pull request to main
-
-on:
-  pull_request:
-    branches: [ main ]
-
 jobs:
   build-workflow:
     uses: ./.github/workflows/build-workflow.yml
     with:
       ref-name: ${{ github.ref_name }}
     secrets: inherit
+'on':
+  workflow_dispatch: null
